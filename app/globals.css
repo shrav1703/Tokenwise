@@ -1,26 +1,139 @@
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --cream: #f7f5ed;
+  --forest: #203f32;
+  --sage: #d9e8b8;
+  --olive: #688254;
+  --mist: #e3e9d6;
+  --muted: #59675d;
+  --border: #d6dbce;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--cream);
+  color: var(--forest);
+  font-family: var(--font-inter), Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+
+button, a, input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--sage);
+  color: var(--forest);
+}
+
+:focus-visible {
+  outline: 3px solid #688254;
+  outline-offset: 5px;
+}
+
+.container-wide {
+  width: min(1200px, 90%);
+  margin-inline: auto;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--forest);
+  color: white;
+  padding: 16px 24px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform 200ms, background 200ms;
+}
+
+.primary-button:hover {
+  background: #315743;
+  transform: translateY(-3px);
+}
+
+.report-card {
+  background: var(--forest);
+  color: var(--cream);
+  border-radius: 12px;
+  padding: clamp(24px, 4vw, 40px);
+  box-shadow: 0 25px 60px #203f3220;
+  animation: appear 800ms ease both;
+}
+
+.hero-copy {
+  animation: appear 600ms ease both;
+}
+
+.chart-bar {
+  height: 9px;
+  border-radius: 3px;
+  transform-origin: left;
+  animation: grow 1.2s ease both;
+}
+
+input[type="range"] {
+  accent-color: var(--forest);
+  width: 100%;
+  cursor: pointer;
+}
+
+details summary {
+  cursor: pointer;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }
